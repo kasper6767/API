@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Rejestr Nobla | Nagrody i laureaci</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f4;
+      --surface: #fff;
+      --ink: #202b29;
+      --muted: #74817b;
+      --line: #e2e8e2;
+      --green: #245c4b;
+      --green-soft: #e5eee8;
+      --red: #a63c3d;
+      --gold: #d3a84f;
+      --shadow: 0 14px 36px rgba(37, 61, 50, .06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14px/1.5 "DM Sans", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .medal {
+      position: relative;
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #d5bc83;
+      border-radius: 50%;
+      color: var(--red);
+      font: 17px/1 Georgia, serif;
+    }
+    .medal::before, .medal::after { position: absolute; top: 31px; width: 7px; height: 9px; content: ""; background: var(--red); }
+    .medal::before { left: 10px; transform: skewY(16deg); }
+    .medal::after { right: 10px; transform: skewY(-16deg); }
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .brand-caption { margin-top: 1px; color: var(--muted); font-size: 11px; }
+    .live-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4a9b70; box-shadow: 0 0 0 3px #e0eee4; }
+    main { padding: 38px 0 54px; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 28px; }
+    .eyebrow { margin: 0 0 8px; color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font: 500 42px/1.05 "Newsreader", Georgia, serif; letter-spacing: 0; }
+    .intro-copy { max-width: 430px; margin: 10px 0 0; color: var(--muted); }
+    .updated { flex: 0 0 auto; color: var(--muted); font-size: 11px; text-align: right; }
+    .updated strong { display: block; margin-top: 3px; color: var(--ink); font-size: 12px; font-weight: 600; }
+    .overview { display: grid; grid-template-columns: 1.08fr .92fr; gap: 16px; margin-bottom: 20px; }
+    .feature, .chart-panel, .results { background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
+    .feature { min-height: 218px; padding: 25px 27px; position: relative; overflow: hidden; }
+    .feature::after { position: absolute; top: -54px; right: -37px; width: 210px; height: 210px; border: 1px solid #dce8df; border-radius: 50%; content: ""; box-shadow: 0 0 0 23px rgba(229, 238, 232, .42), 0 0 0 47px rgba(229, 238, 232, .24); pointer-events: none; }
+    .section-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .feature h2 { position: relative; z-index: 1; max-width: 480px; margin: 12px 0 5px; font: 500 30px/1.12 "Newsreader", Georgia, serif; }
+    .feature-meta { position: relative; z-index: 1; color: var(--muted); font-size: 12px; }
+    .feature-bottom { position: absolute; right: 27px; bottom: 24px; left: 27px; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .feature-name { font-weight: 600; }
+    .feature-motivation { max-width: 390px; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .amount { color: var(--green); font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .chart-panel { min-height: 218px; padding: 23px 24px 20px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .panel-heading h2 { margin: 0; font-size: 13px; font-weight: 700; }
+    .panel-heading span { color: var(--muted); font-size: 10px; }
+    .chart { height: 135px; display: flex; align-items: end; gap: 6px; margin-top: 16px; padding: 0 2px; border-bottom: 1px solid var(--line); }
+    .chart-column { position: relative; display: flex; height: 100%; flex: 1; align-items: end; justify-content: center; min-width: 0; }
+    .bar { width: min(22px, 72%); min-height: 3px; border-radius: 3px 3px 0 0; background: #84aa91; transition: height .35s ease, background .2s ease; }
+    .chart-column:hover .bar { background: var(--red); }
+    .bar-label { position: absolute; bottom: -19px; color: var(--muted); font-size: 9px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 23px 0 12px; }
+    .toolbar-title { display: flex; align-items: baseline; gap: 9px; }
+    .toolbar-title h2 { margin: 0; font: 500 23px/1.2 "Newsreader", Georgia, serif; }
+    .result-count { color: var(--muted); font-size: 11px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; top: 10px; left: 11px; color: #78857e; pointer-events: none; }
+    .search, .filter, .refresh {
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .search { width: 220px; padding: 0 11px 0 34px; outline: none; }
+    .search:focus, .filter:focus { border-color: #7da38a; box-shadow: 0 0 0 3px rgba(83, 133, 100, .12); outline: none; }
+    .filter { min-width: 150px; padding: 0 30px 0 11px; }
+    .refresh { display: inline-flex; align-items: center; justify-content: center; width: 39px; color: var(--green); }
+    .refresh:hover { background: var(--green-soft); }
+    .refresh:disabled { opacity: .5; cursor: wait; }
+    .results { overflow: hidden; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; }
+    thead { background: #f7f9f6; }
+    th { padding: 12px 16px; color: #74817b; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    td { padding: 13px 16px; border-top: 1px solid #edf0ec; vertical-align: top; }
+    tbody tr:hover { background: #fbfcfa; }
+    .year { color: var(--red); font-weight: 700; white-space: nowrap; }
+    .category { color: var(--green); font-weight: 600; }
+    .laureates { max-width: 190px; font-weight: 600; }
+    .motivation { min-width: 260px; max-width: 460px; color: #68756e; font-size: 11px; }
+    .amount-cell { white-space: nowrap; font-size: 11px; }
+    .empty, .error, .loading { padding: 44px 20px; text-align: center; }
+    .empty strong, .error strong { display: block; margin-bottom: 5px; font-size: 14px; }
+    .empty span, .error p, .loading { color: var(--muted); font-size: 12px; }
+    .error p { margin: 5px auto 16px; max-width: 500px; }
+    .retry { padding: 8px 13px; border: 0; border-radius: 4px; background: var(--green); color: white; font-weight: 600; }
+    .retry:hover { background: #174b3a; }
+    .pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .page-actions { display: flex; align-items: center; gap: 7px; }
+    .page-actions button { min-width: 32px; height: 30px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); }
+    .page-actions button:disabled { opacity: .4; cursor: default; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0 27px; color: var(--muted); font-size: 10px; }
+    footer a { color: var(--green); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    [hidden] { display: none !important; }
+    .spin { animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .feature, .chart-panel, .results { animation: rise .45s ease both; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 620px); }
+      .topbar { min-height: 68px; }
+      main { padding-top: 28px; }
+      .intro { align-items: start; }
+      h1 { font-size: 35px; }
+      .intro-copy { max-width: 330px; font-size: 12px; }
+      .updated { display: none; }
+      .overview { grid-template-columns: 1fr; }
+      .feature { min-height: 225px; padding: 22px; }
+      .feature h2 { font-size: 27px; }
+      .feature-bottom { right: 22px; bottom: 20px; left: 22px; }
+      .feature-motivation { max-width: 260px; }
+      .chart-panel { min-height: 200px; }
+      .toolbar { align-items: start; flex-direction: column; }
+      .filters { width: 100%; }
+      .search-wrap { flex: 1 1 100%; }
+      .search { width: 100%; }
+      .filter { flex: 1; min-width: 125px; }
+      footer { flex-direction: column; gap: 4px; }
+    }
+    @media (max-width: 420px) {
+      .live-label { font-size: 10px; }
+      .intro-copy { max-width: 270px; }
+      .feature-bottom { align-items: start; flex-direction: column; gap: 6px; }
+      .amount { font-size: 11px; }
+      .feature { min-height: 247px; }
+      .pagination { align-items: start; flex-direction: column; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Rejestr Nobla, strona główna">
+        <span class="medal" aria-hidden="true">N</span>
+        <span><span class="brand-name">REJESTR NOBLA</span><span class="brand-caption">Nagrody i laureaci</span></span>
+      </a>
+      <div class="live-label"><span class="live-dot" aria-hidden="true"></span><span id="connection-label">Łączenie z publicznym API</span></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Archiwum · 1901–dziś</p>
+          <h1 id="page-title">Nagrody, które<br>zmieniają świat.</h1>
+          <p class="intro-copy">Przeglądaj nagrody Nobla i odkrywaj ludzi oraz idee, które przesuwają granice wiedzy.</p>
+        </div>
+        <div class="updated">Dane na żywo<strong id="updated-at">Pobieranie danych…</strong></div>
+      </section>
+
+      <section class="overview" aria-label="Przegląd nagród">
+        <article class="feature" aria-live="polite">
+          <div class="section-label">Najnowsza nagroda w archiwum</div>
+          <div id="featured-content"><div class="loading">Pobieranie najnowszych laureatów…</div></div>
+        </article>
+        <article class="chart-panel">
+          <div class="panel-heading"><h2>Nagrody w ostatnich latach</h2><span id="chart-caption">Liczba nagród według roku</span></div>
+          <div class="chart" id="year-chart" role="img" aria-label="Wykres liczby nagród według roku"></div>
+        </article>
+      </section>
+
+      <section aria-labelledby="results-title">
+        <div class="toolbar">
+          <div class="toolbar-title"><h2 id="results-title">Wszystkie nagrody</h2><span class="result-count" id="result-count">Ładowanie…</span></div>
+          <div class="filters" aria-label="Filtry nagród">
+            <label class="search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+              </span>
+              <input class="search" id="search" type="search" placeholder="Szukaj laureata lub idei" aria-label="Szukaj laureata lub idei">
+            </label>
+            <select class="filter" id="category-filter" aria-label="Filtruj według kategorii"><option value="">Wszystkie kategorie</option></select>
+            <select class="filter" id="year-filter" aria-label="Filtruj według roku"><option value="">Wszystkie lata</option></select>
+            <button class="refresh" id="refresh" type="button" title="Odśwież dane" aria-label="Odśwież dane">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="loading" id="loading-state">Pobieranie danych z Nobel Prize API…</div>
+          <div class="error" id="error-state" hidden role="alert">
+            <strong>Nie udało się pobrać danych</strong>
+            <p id="error-message">Sprawdź połączenie z internetem i spróbuj ponownie.</p>
+            <button class="retry" id="retry" type="button">Spróbuj ponownie</button>
+          </div>
+          <div id="table-content" hidden>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Rok</th><th>Kategoria</th><th>Laureaci</th><th>Uzasadnienie</th><th>Kwota nagrody</th></tr></thead>
+                <tbody id="prize-rows"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="empty-state" hidden><strong>Brak pasujących nagród</strong><span>Zmień zapytanie lub usuń część filtrów.</span></div>
+            <div class="pagination" id="pagination">
+              <span id="page-summary"></span>
+              <div class="page-actions"><button id="previous" type="button" aria-label="Poprzednia strona">‹</button><span id="page-number"></span><button id="next" type="button" aria-label="Następna strona">›</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Dane udostępnia Nobel Prize API. Informacje prezentowane w języku angielskim pochodzą ze źródła.</span>
+      <span>Źródło: <a href="https://www.nobelprize.org/about/developer-zone-2/" target="_blank" rel="noreferrer">NobelPrize.org</a> · <a href="https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/" target="_blank" rel="noreferrer">Warunki korzystania</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const API_URL = "https://api.nobelprize.org/2.1/nobelPrizes?limit=1000&sort=desc";
+    const PAGE_SIZE = 12;
+    const state = { prizes: [], page: 1 };
+    const elements = {
+      connection: document.querySelector("#connection-label"),
+      updated: document.querySelector("#updated-at"),
+      featured: document.querySelector("#featured-content"),
+      chart: document.querySelector("#year-chart"),
+      loading: document.querySelector("#loading-state"),
+      error: document.querySelector("#error-state"),
+      errorMessage: document.querySelector("#error-message"),
+      table: document.querySelector("#table-content"),
+      rows: document.querySelector("#prize-rows"),
+      empty: document.querySelector("#empty-state"),
+      count: document.querySelector("#result-count"),
+      category: document.querySelector("#category-filter"),
+      year: document.querySelector("#year-filter"),
+      search: document.querySelector("#search"),
+      refresh: document.querySelector("#refresh"),
+      pagination: document.querySelector("#pagination"),
+      summary: document.querySelector("#page-summary"),
+      pageNumber: document.querySelector("#page-number"),
+      previous: document.querySelector("#previous"),
+      next: document.querySelector("#next")
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[character]);
+    }
+
+    function categoryName(prize) {
+      return prize.category?.en || prize.categoryFullName?.en || "Inne";
+    }
+
+    function laureateNames(prize) {
+      return (prize.laureates || []).map(laureate => laureate.knownName?.en || laureate.orgName?.en || laureate.fullName?.en || "Nieznany laureat");
+    }
+
+    function formatAmount(amount) {
+      if (typeof amount !== "number") return "—";
+      return new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 0 }).format(amount) + " SEK";
+    }
+
+    function flattenPrizes(payload) {
+      const prizes = payload.nobelPrizes;
+      if (!Array.isArray(prizes)) throw new Error("Serwer zwrócił nieoczekiwany format danych.");
+      return prizes;
+    }
+
+    async function loadPrizes() {
+      elements.loading.hidden = false;
+      elements.error.hidden = true;
+      elements.table.hidden = true;
+      elements.refresh.disabled = true;
+      elements.refresh.querySelector("svg").classList.add("spin");
+      elements.connection.textContent = "Pobieranie danych";
+      try {
+        const response = await fetch(API_URL, { headers: { Accept: "application/json" }, cache: "no-store" });
+        if (!response.ok) throw new Error(`Serwer API odpowiedział kodem ${response.status}.`);
+        const payload = await response.json();
+        state.prizes = flattenPrizes(payload);
+        state.page = 1;
+        populateFilters();
+        renderFeature();
+        renderChart();
+        renderTable();
+        elements.updated.textContent = new Intl.DateTimeFormat("pl-PL", { dateStyle: "medium", timeStyle: "short" }).format(new Date());
+        elements.connection.textContent = "Połączono z Nobel Prize API";
+        elements.loading.hidden = true;
+        elements.table.hidden = false;
+      } catch (error) {
+        elements.loading.hidden = true;
+        elements.error.hidden = false;
+        elements.errorMessage.textContent = error instanceof TypeError
+          ? "Nie można połączyć się z API. Sprawdź internet lub spróbuj otworzyć stronę przez lokalny serwer HTTP."
+          : (error.message || "Wystąpił nieznany błąd.");
+        elements.connection.textContent = "Brak połączenia";
+      } finally {
+        elements.refresh.disabled = false;
+        elements.refresh.querySelector("svg").classList.remove("spin");
+      }
+    }
+
+    function populateFilters() {
+      const categories = [...new Set(state.prizes.map(categoryName))].sort((a, b) => a.localeCompare(b, "en"));
+      const years = [...new Set(state.prizes.map(prize => prize.awardYear).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
+      elements.category.innerHTML = '<option value="">Wszystkie kategorie</option>' + categories.map(category => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join("");
+      elements.year.innerHTML = '<option value="">Wszystkie lata</option>' + years.map(year => `<option value="${escapeHTML(year)}">${escapeHTML(year)}</option>`).join("");
+    }
+
+    function renderFeature() {
+      const latest = [...state.prizes].sort((a, b) => Number(b.awardYear) - Number(a.awardYear))[0];
+      if (!latest) {
+        elements.featured.innerHTML = '<div class="loading">Brak danych o nagrodach.</div>';
+        return;
+      }
+      const names = laureateNames(latest);
+      const motivation = latest.laureates?.map(item => item.motivation?.en).find(Boolean) || latest.topMotivation?.en || "";
+      elements.featured.innerHTML = `<h2>${escapeHTML(categoryName(latest))}</h2><div class="feature-meta">${escapeHTML(latest.awardYear)} · Nagroda Nobla</div><div class="feature-bottom"><div><div class="feature-name">${escapeHTML(names.join(", "))}</div><div class="feature-motivation">${escapeHTML(motivation)}</div></div><div class="amount">${escapeHTML(formatAmount(latest.prizeAmount))}</div></div>`;
+    }
+
+    function renderChart() {
+      const years = [...new Set(state.prizes.map(prize => prize.awardYear).filter(Boolean))].sort((a, b) => Number(b) - Number(a)).slice(0, 12).reverse();
+      const values = years.map(year => state.prizes.filter(prize => prize.awardYear === year).length);
+      const max = Math.max(...values, 1);
+      elements.chart.innerHTML = years.map((year, index) => {
+        const height = Math.max(4, values[index] / max * 100);
+        return `<div class="chart-column" title="${escapeHTML(year)}: ${values[index]} nagród"><div class="bar" style="height:${height}%"></div><span class="bar-label">${escapeHTML(year.slice(-2))}</span></div>`;
+      }).join("");
+      elements.chart.setAttribute("aria-label", `Liczba nagród Nobla w latach ${years[0] || ""}–${years.at(-1) || ""}`);
+    }
+
+    function filteredPrizes() {
+      const category = elements.category.value;
+      const year = elements.year.value;
+      const query = elements.search.value.trim().toLocaleLowerCase("pl");
+      return state.prizes.filter(prize => {
+        if (category && categoryName(prize) !== category) return false;
+        if (year && prize.awardYear !== year) return false;
+        if (!query) return true;
+        const names = laureateNames(prize).join(" ");
+        const motivations = (prize.laureates || []).map(laureate => laureate.motivation?.en || "").join(" ") || prize.topMotivation?.en || "";
+        return `${names} ${motivations} ${categoryName(prize)} ${prize.awardYear}`.toLocaleLowerCase("pl").includes(query);
+      }).sort((a, b) => Number(b.awardYear) - Number(a.awardYear) || categoryName(a).localeCompare(categoryName(b), "en"));
+    }
+
+    function renderTable() {
+      const prizes = filteredPrizes();
+      const totalPages = Math.ceil(prizes.length / PAGE_SIZE);
+      state.page = Math.min(state.page, Math.max(totalPages, 1));
+      const start = (state.page - 1) * PAGE_SIZE;
+      const visible = prizes.slice(start, start + PAGE_SIZE);
+      elements.count.textContent = `${prizes.length} ${prizes.length === 1 ? "nagroda" : "nagród"}`;
+      elements.empty.hidden = prizes.length > 0;
+      elements.rows.innerHTML = visible.map(prize => {
+        const names = laureateNames(prize).join(", ");
+        const motivation = (prize.laureates || []).map(laureate => laureate.motivation?.en).find(Boolean) || prize.topMotivation?.en || "—";
+        return `<tr><td class="year">${escapeHTML(prize.awardYear)}</td><td class="category">${escapeHTML(categoryName(prize))}</td><td class="laureates">${escapeHTML(names || "—")}</td><td class="motivation">${escapeHTML(motivation)}</td><td class="amount-cell">${escapeHTML(formatAmount(prize.prizeAmount))}</td></tr>`;
+      }).join("");
+      elements.pagination.hidden = prizes.length === 0;
+      elements.summary.textContent = prizes.length ? `Wyniki ${start + 1}–${Math.min(start + PAGE_SIZE, prizes.length)} z ${prizes.length}` : "";
+      elements.pageNumber.textContent = totalPages ? `${state.page} / ${totalPages}` : "";
+      elements.previous.disabled = state.page <= 1;
+      elements.next.disabled = state.page >= totalPages;
+    }
+
+    [elements.category, elements.year].forEach(select => select.addEventListener("change", () => { state.page = 1; renderTable(); }));
+    elements.search.addEventListener("input", () => { state.page = 1; renderTable(); });
+    elements.previous.addEventListener("click", () => { state.page -= 1; renderTable(); });
+    elements.next.addEventListener("click", () => { state.page += 1; renderTable(); });
+    elements.refresh.addEventListener("click", loadPrizes);
+    document.querySelector("#retry").addEventListener("click", loadPrizes);
+
+    loadPrizes();
+  </script>
+</body>
+</html>
